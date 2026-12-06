@@ -1,5 +1,26 @@
-# GarMyFriend-OrangePiZero2W
+# EvvMyFriend-OrangePiZero2W
 
+## Embedded Workbench
+
+This Product is based on [`GarMyFriend-OrangePiZero2W`](https://github.com/ThousandsOfTies/GarMyFriend-OrangePiZero2W).
+`product.json` pins the existing application, board and shared tools through
+Git submodules. The Product keeps the board profile and wiring used by the
+original deployment and simulation tools.
+
+Clone with submodules and install the Embedded Workbench Python package.
+From the Product root, use:
+
+```sh
+git submodule update --init --recursive
+evv product validate
+evv product build
+```
+
+Run shell build hooks from Linux or WSL.
+
+These build commands produce local artifacts. See the original Product instructions below for environment prerequisites and deployment.
+
+## GarMyFriend-OrangePiZero2W
 <!-- board-composition -->
 このProductは **アプリ + gar-tools + 基板定義** の3つをsubmoduleで組み合わせます。
 組み立て指定は[product.json](product.json)、所有範囲と生成物は[構成の説明](docs/COMPOSITION.md)で確認できます。

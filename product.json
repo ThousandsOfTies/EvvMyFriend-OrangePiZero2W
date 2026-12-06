@@ -66,5 +66,8 @@
     "sources/gar-my-friend/shared",
     "hardware/components.csv",
     "hardware/connections.csv"
-  ]
+  ],
+  "evv": {
+    "target_build": "scripts/product-target-build.sh"
+  }
 }
