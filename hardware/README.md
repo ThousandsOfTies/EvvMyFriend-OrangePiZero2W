@@ -6,14 +6,13 @@
 | --- | --- |
 | `components.csv` | 部品ID、名称、種類、型番。KY-040は実物の型番、液晶は購入ページの商品モデル番号をpart_number列に記録 |
 | `connections.csv` | 実機の物理配線計画。source_pinはOrange Pi Zero 2Wの40ピンヘッダー番号、target_pinは部品の印字 |
-| `gpio.csv` | 現在動かすVMのGPIO chip・line・方向・プルアップ |
-| `spi.csv` | 現在動かすVMのSPI device・bus・CS・mode・速度 |
-| `orangepi-zero2w/gpio.csv`・`spi.csv` | 現在の実機LCDの割り当て。GPIOリセットを含む。KY-040は未接続のためencoder行を置かない |
+| `orangepi-zero2w/gpio.csv`・`spi.csv`・`i2c.csv` | 実機の LCD と PCA9685 の割り当て |
+| `simulation-overrides.csv` | 仮想環境の GPIO・SPI・I2C の接続先、SPI 速度、仮想 LCD で省くリセット線 |
 
-列名はGARの `gar hw init` と同じものです。`i2c.csv` / `video.csv` は使う装置がないため置いていません。GARの読込は未配置のCSVを空として扱います。
+列名は GAR の `gar hw init` と同じものです。`python tools/simulation-hardware.py` を実行すると、実機用 CSV と差分から `.gar/hardware/simulation/` に仮想環境の CSV が生成されます。KY-040 は未接続なので、両方の設定から外しています。
 
 **connections.csvの物理ピンと、gpio.csvのlineは異なる番号体系です。**
-直下のgpio/spiはVMの割り当てです。実機はArmbianのpin controllerとSPIデバイスを確認し、`orangepi-zero2w/` に分けています。
+実機は Armbian の pin controller と SPI デバイスを確認し、`orangepi-zero2w/` に記録しています。
 物理番号をgpio.csvのlineへ写しません。たとえば物理18番のPH4は、今回の実機ではgpiochip1のline 228です。
 
 `sources/gar-my-friend/application/hardware.cjs` がgpio/spiを読み、GPIO読取とC++液晶出力へ値を渡します。

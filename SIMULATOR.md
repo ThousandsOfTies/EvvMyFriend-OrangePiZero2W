@@ -61,7 +61,6 @@ APIキー入力も不要です。初回登録済みのシミュレータ用認�
 - `POST /api/body`：`{"mode":"forward","from":"stand"}`。他の動作は `backward`・`lie`・`stand`。
   開始姿勢は `stand` / `lie`。停止は `{"mode":"stop"}`。実行中の別動作は409で拒否し、停止は割り込みます。
 - `GET /api/io/frame`：ドライバが受け取った240×240 RGB565 big-endian画素。
-- `POST /api/rotary`：既存の仮想GPIOを検査する開発用接続口。今回の画面では使いません。
 - `GET /health`：パネルと部品の接続状態。
 
 表情の直接変更、シナリオ、記録再生のAPIは公開しません。BridgeとWebPanelは表情名を知りません。
@@ -125,4 +124,4 @@ VMは1GB・1vCPU・16GBディスクです。鍵・VMディスク・URLは `.gar/
 `sudo apt-get install --no-install-recommends linux-modules-extra-$(uname -r)` を実行し、
 `npm run vm:deploy` をやり直してください。
 
-VM内で `python3 -B tests/vm-parts.py` を実行すると、アプリを一時停止してもノブは入力できるが画素は変わらないこと、WebPanelを停止してもアプリがGPIOを読みSPIへ書くことを確認します。試験後に必ずアプリとWebPanelを復旧します。
+VM 内で `python3 -B tests/vm-parts.py` を実行すると、WebPanel を止めても App 自身が表情を切り替え、SPI で仮想 LCD を更新できることを確認します。試験後に WebPanel を復旧します。

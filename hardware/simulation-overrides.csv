@@ -1,0 +1,13 @@
+table,name,field,value
+gpio,lcd_dc,chip,/dev/gpiochip0
+gpio,lcd_dc,line,16
+gpio,lcd_dc,description,Virtual LCD D/C GPIO offset
+gpio,lcd_rst,@remove,1
+spi,display,bus,0
+spi,display,dev,/dev/spidev0.0
+spi,display,max_speed_hz,24000000
+spi,display,sim,gc9a01
+spi,display,description,Virtual GC9A01 display
+i2c,pca9685-1,bus,10
+i2c,pca9685-1,dev,/dev/i2c-10
+i2c,pca9685-1,description,Virtual PCA9685 on the dedicated simulated I2C bus

@@ -10,14 +10,14 @@
 
 実行アプリは共通リポジトリの `sources/gar-my-friend/application/face.cjs`。Productは `scripts/run-face.cjs` でCSVとバイナリーの場所を渡します。`face-runtime.cjs` が8表情の循環と450msの補間、まばたきを処理し、共有のGPIO読取プログラムから回転・押下を受けます。`display-output.cjs` は描画値をC++出力プロセスへ送り、`device-output.cpp` がFaceCoreでRGB565を描いてSPIへ書きます。I²C・サーボ・模擬センサー・シナリオ・記録再生は含めません。
 
-WebPanelのプロセスは `simulation/server.cjs`。アプリを起動せず、表情名や顔の座標、切り替えの判断を持ちません。`device-bridge.cjs` は共有Bridgeへノブ操作を中継し、GC9A01ドライバが送った画素と物理ノブの累積回転だけを取得します。
+WebPanel のプロセスは `simulation/server.cjs` です。`device-bridge.cjs` は共有 Bridge から GC9A01 ドライバの画素と PCA9685 の PWM を取得します。表情の切り替えは起動済みの App が行います。
 
 ```text
 パネルのノブ → GPIO波形 → /dev/gpiochip0 → アプリ
 パネルの液晶 ← SPI画素 ← /dev/spidev0.0 ← アプリ
 ```
 
-共有BridgeのGPIO波形生成とDCS/RGB565解釈は、物理部品を代替するための処理です。表情の選択やロボット固有の振る舞いは含めません。WebPanelには共有の `display.mjs` と `rotary.mjs` を配置し、部品の内部DOMは参照しません。
+共有 Bridge は仮想 LCD の DCS/RGB565 と PCA9685 の PWM を中継します。WebPanel は共通の LCD・PCA9685・SG90 部品を使って表示し、表情の選択と身体の動作は App が担当します。
 
 ## 独立性
 

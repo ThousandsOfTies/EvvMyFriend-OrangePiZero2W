@@ -60,7 +60,7 @@ PCスピーカー ← 同部品のPCM再生 ← 返答の音声 ←────�
 | --- | --- |
 | gar-tools | `speakerphone.mjs` / `audio-capture-worklet.js` / `audio-pcm.mjs` に部品の姿、マイク・再生・ミュート・音量。`gemini-live.mjs` にDOM非依存の接続・音声・割り込み・Function Calling通信 |
 | gar-my-friend | `friend-control.cjs` に基本指示、表情候補、実行窓口。`conversation.cjs` に実機・VM共通の姿勢確認、現在状態、ツールの検査・実行。`FriendRuntime` / `FaceRuntime` が表情と動作を決定 |
-| Product | `simulator/live.js` が音声部品と接続・ローカルadapterを結線。`simulation/live-controller.cjs` が1会話の利用権・期限を管理。`prepare-effects.cjs` が仮想I2CとProduct校正CSVを束ねる |
+| Product | `simulation/panel/live.js` が音声部品と接続・ローカルadapterを結線。`simulation/live-controller.cjs` が1会話の利用権・期限を管理。`prepare-effects.cjs` が仮想I2CとProduct校正CSVを束ねる |
 
 Geminiへ公開するツールは `change_emotion`、`move_body`、`get_friend_state`、`confirm_body_pose` です。
 表情候補は共通のexpressions.jsonから生成し、身体は5モードに限定します。

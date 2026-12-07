@@ -9,7 +9,8 @@
   "board_profile": "armbian-debian13",
   "hardware": {
     "physical": "hardware/orangepi-zero2w",
-    "simulation": "hardware",
+    "simulation": ".gar/hardware/simulation",
+    "simulation_overrides": "hardware/simulation-overrides.csv",
     "spi_miso": false
   },
   "build": {

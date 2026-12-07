@@ -49,7 +49,7 @@ These build commands produce local artifacts. See the original Product instructi
 
 手持ちノブの型番は **[KY-040](hardware/modules/KY-040.md)**。液晶は **[YMS PARTS 1.28インチ円形IPS・7ピン](hardware/modules/round-lcd-7pin.md)**（商品モデル番号 YMS-circlelcd-pinari）として記録しています。[実機の配線表](hardware/WIRING.md)はVMの仮想GPIO番号と区別して管理します。
 
-部品・型番は [`hardware/components.csv`](hardware/components.csv)、物理配線は [`connections.csv`](hardware/connections.csv) が正本です。VMの実行時割り当ては `gpio.csv`・`spi.csv` から読みます。[CSVの役割](hardware/README.md)
+部品・型番は [`hardware/components.csv`](hardware/components.csv)、物理配線は [`connections.csv`](hardware/connections.csv) が正本です。VM の GPIO・SPI・I2C 設定は、実機用 CSV と [`simulation-overrides.csv`](hardware/simulation-overrides.csv) から生成します。[CSVの役割](hardware/README.md)
 
 ```text
 PCマイク ⇄ Gemini Live ⇄ PCスピーカー
@@ -89,8 +89,8 @@ Cloudflare Quick TunnelのURLは再発行すると変わります。開発用の
 | --- | --- |
 | `sources/gar-my-friend/application/` | 表情の選択、アニメーション、GPIO入力、SPIへの描画出力。HTTPやWebPanelに依存しない |
 | `simulation/` | 仮想GPIOへの入力と、ドライバが受け取った画素の中継。表情の意味を持たない |
-| `simulator/` | 共通の液晶・PCA9685・SG90・音声部品と、Gemini Live・Productの操作を接続するWebPanel |
-| `hardware/` | 部品・物理配線と、VM / Orange PiそれぞれのGPIO・SPI割り当て |
+| `simulation/panel/` | 共通の液晶・PCA9685・SG90・音声部品と、Gemini Live・Productの操作を接続するWebPanel |
+| `hardware/` | 部品・実機配線と、VM 用の接続設定の差分 |
 | `sources/gar-tools/` | 共有Web Components、GPIO入力、CUSEドライバ、汎用Bridgeのsubmodule |
 | `sources/gar-my-friend/shared/`、`sources/gar-my-friend/firmware/` | 表情データとC++描画コア |
 | `scripts/run-face.cjs` | ProductのCSVとバイナリーを共通アプリへ渡す起動口 |

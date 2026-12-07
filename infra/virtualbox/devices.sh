@@ -1,6 +1,7 @@
 #!/bin/sh
 set -eu
 APP=/home/gar/GarMyFriend-OrangePiZero2W
+python3 "$APP/tools/simulation-hardware.py"
 HARDWARE_RELATIVE=$(node -e 'process.stdout.write(require(process.argv[1]).hardware.simulation)' "$APP/product.json")
 APP_RELATIVE=$(node -e 'process.stdout.write(require(process.argv[1]).components.application)' "$APP/product.json")
 TOOLS_RELATIVE=$(node -e 'process.stdout.write(require(process.argv[1]).components.tools)' "$APP/product.json")

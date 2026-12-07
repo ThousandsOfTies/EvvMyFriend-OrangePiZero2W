@@ -31,6 +31,7 @@ cd {shlex.quote(work)}
 mkdir source
 tar -xzf source.tar.gz -C source
 cd source
+python3 tools/simulation-hardware.py
 mkdir -p build
 make -B -C sources/gar-tools/targets/linux-device/runtime/gc9a01-stub CC=gcc BIN="$PWD/build/cuse_spi_gc9a01"
 make -B -C sources/gar-tools/targets/linux-device/runtime/i2c-stub CC=gcc BIN="$PWD/build/cuse_i2c"
@@ -86,7 +87,7 @@ from pathlib import Path
 for name,expected in json.loads(Path('simulator-manifest.json').read_text()).items():
     if hashlib.sha256(Path(name).read_bytes()).hexdigest()!=expected:raise SystemExit('Snapshot file mismatch: '+name)
 PY
-mkdir .gar
+mkdir -p .gar
 printf '%s\\n' {shlex.quote(build_id)} > .gar/build-id
 printf 'GAR_BUILD_ID=%s\\n' {shlex.quote(build_id)} > .gar/build.env
 sudo systemctl stop garmyfriend-panel.service garmyfriend.service garmyfriend-devices.service

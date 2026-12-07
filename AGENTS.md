@@ -52,7 +52,7 @@ Application behavior belongs in the `gar-my-friend` submodule at
 `sources/gar-my-friend/application/`. Keep Product launch configuration in
 `scripts/run-face.cjs`; it must not choose expressions. The face application reads
 GPIO and writes SPI and must operate independently of the WebPanel process.
-`simulation/` and `simulator/` relay physical input and driver-produced pixels;
+`simulation/` and its `panel/` relay physical input and driver-produced pixels;
 they must not choose expressions, animate faces or generate application output.
 
 Pin `sources/gar-my-friend` and `sources/gar-tools` to exact commits.

@@ -9,7 +9,7 @@ const {LiveController}=require('./live-controller.cjs');
 const {PanelStream}=require('./panel-stream.cjs');
 class RequestError extends Error {constructor(message,status=400){super(message);this.status=status;}}
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8'};
-const parts=new Set(['display.mjs','framebuffer.mjs','rotary.mjs','pca9685.js','sg90.js','servo-model.mjs','component-styles.mjs','pwm-components.css','speakerphone.mjs','audio-pcm.mjs','gemini-live.mjs','audio-capture-worklet.js']);
+const parts=new Set(['display.mjs','framebuffer.mjs','pca9685.js','sg90.js','servo-model.mjs','component-styles.mjs','pwm-components.css','speakerphone.mjs','audio-pcm.mjs','gemini-live.mjs','audio-capture-worklet.js']);
 function parsePublicOrigin(value){
   if(!value)return null;
   const url=new URL(value);
@@ -17,13 +17,6 @@ function parsePublicOrigin(value){
   return url.origin;
 }
 function inside(parent,child){const relative=path.relative(parent,child);return relative!==''&&relative!=='..'&&!relative.startsWith('..'+path.sep)&&!path.isAbsolute(relative);}
-function validateInput(value){
-  if(!value||typeof value!=='object'||Array.isArray(value))throw new RequestError('Invalid rotary input');
-  const keys=Object.keys(value);
-  if(value.action==='rotate'&&keys.length===2&&keys.includes('direction')&&(value.direction===1||value.direction===-1))return;
-  if(value.action==='press'&&keys.length===1)return;
-  throw new RequestError('Expected a rotary rotation (-1/1) or press');
-}
 function createSimulatorServer({root=path.resolve(__dirname,'..'),deviceBridge,bodyController,liveCredentials,publicOrigin=process.env.ROBOT_PANEL_ORIGIN,environment=process.env.GAR_SIM_ENVIRONMENT||'local-host'}={}){
   root=fs.realpathSync(root);
   const bridge=deviceBridge||new DeviceBridge(),origin=parsePublicOrigin(publicOrigin);
@@ -61,8 +54,8 @@ function createSimulatorServer({root=path.resolve(__dirname,'..'),deviceBridge,b
           res.writeHead(200,{'Content-Type':'application/octet-stream','Content-Length':bridge.frame.length,ETag:bridge.frameId});res.end(req.method==='HEAD'?undefined:bridge.frame);return;
         }
         let directory,relative;
-        if(route==='/'){directory='simulator';relative='index.html';}
-        else if(route.startsWith('/simulator/')){directory='simulator';relative=route.slice(11);}
+        if(route==='/'){directory='simulation/panel';relative='index.html';}
+        else if(route.startsWith('/simulator/')){directory='simulation/panel';relative=route.slice(11);}
         else if(route.startsWith('/gar-components/')&&parts.has(route.slice(16))){directory='sources/gar-tools/web-simulator/components';relative=route.slice(16);}
         else throw new RequestError('Not found',404);
         let allowed,file;try{allowed=fs.realpathSync(path.join(root,directory));file=fs.realpathSync(path.resolve(allowed,relative));}catch{throw new RequestError('Not found',404);}
@@ -70,7 +63,7 @@ function createSimulatorServer({root=path.resolve(__dirname,'..'),deviceBridge,b
         if(!types[path.extname(file)])throw new RequestError('Not found',404);
         const data=fs.readFileSync(file);res.writeHead(200,{'Content-Type':types[path.extname(file)],'Content-Length':data.length});res.end(req.method==='HEAD'?undefined:data);return;
       }
-      if(req.method!=='POST'||!['/api/rotary','/api/body','/api/live'].includes(route))throw new RequestError('Not found',404);
+      if(req.method!=='POST'||!['/api/body','/api/live'].includes(route))throw new RequestError('Not found',404);
       if((req.headers.origin&&!origins.includes(req.headers.origin))||req.headers['sec-fetch-site']==='cross-site')throw new RequestError('Cross-site input is not accepted',403);
       if(!/^application\/json(?:\s*;|$)/i.test(req.headers['content-type']||''))throw new RequestError('Send JSON',415);
       const chunks=[];let length=0;
@@ -80,13 +73,8 @@ function createSimulatorServer({root=path.resolve(__dirname,'..'),deviceBridge,b
         if(input?.action==='credentials'&&(!local.includes(req.headers.host)||req.headers['cf-ray']||req.headers['cf-connecting-ip']||req.headers['forwarded']||req.headers['x-forwarded-host']))throw new RequestError('Cloud conversation requires the local panel',403);
         try{return json(200,await live.handle(input));}catch(error){throw new RequestError(error.message,error.status||400);}
       }
-      if(route==='/api/body'){
-        try{validateBodyInput(input);}catch(error){throw new RequestError(error.message);}
-        return json(200,{ok:true,body:await body.command(input)});
-      }
-      validateInput(input);
-      try{await bridge.inject(input);}catch{throw new RequestError('GPIO bridge is unavailable',503);}
-      json(200,{ok:true});
+      try{validateBodyInput(input);}catch(error){throw new RequestError(error.message);}
+      return json(200,{ok:true,body:await body.command(input)});
     }catch(error){if(!res.headersSent)json(error.status||500,{error:error.status?error.message:'Device panel error'});else res.end();}
   });
   server.shutdown=async()=>{stream.close();await live.dispose();await body.close();bridge.close();await new Promise(resolve=>server.close(resolve));};

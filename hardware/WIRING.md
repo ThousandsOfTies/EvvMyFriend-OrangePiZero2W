@@ -46,7 +46,7 @@ CLK・DT・SWをプルアップ入力として使います。内蔵抵抗の有�
 
 ## 実機での確認
 
-この表と `connections.csv` は動作確認した物理配線です。VMの `hardware/gpio.csv` / `spi.csv` は実機の値で上書きしません。
+この表と `connections.csv` は実機の物理配線を示します。VM の割り当ては実機用 CSV と `simulation-overrides.csv` から生成します。
 2026-10-29に実機のpinctrlとGPIO情報を読み取り、PI6・PH4・PI0・PI15・PI16のchip/lineを照合しました。
 `orangepi-zero2w/gpio.csv` と `spi.csv` に実機用の設定を置き、専用サービスから読みます。VM用サービスは実機へインストールしません。
 液晶のリセットとGC9A01初期化を実装し、ノブの左右回転・押下と液晶の顔表示を確認しました。

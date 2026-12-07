@@ -41,11 +41,14 @@ def ensure_running():
 
 def archive():
     STATE.mkdir(parents=True,exist_ok=True)
-    items=['product.json','sources/gar-my-friend/application','sources/gar-my-friend/firmware','sources/gar-my-friend/shared','sources/gar-my-friend/tools/build-native.sh','sources/gar-my-friend/tools/body.cjs','sources/gar-my-friend/dependencies/gar-servo-pet/src','scripts/run-face.cjs','simulation','simulator','hardware','infra','tests/vm-parts.py','sources/gar-tools/targets/linux-device/runtime/gc9a01-output','sources/gar-tools/targets/linux-device/runtime/gc9a01-stub','sources/gar-tools/targets/linux-device/runtime/ili9341-stub','sources/gar-tools/targets/linux-device/runtime/i2c-stub','sources/gar-tools/targets/linux-device/runtime/rotary-input','sources/gar-tools/targets/linux-device/runtime/web-bridge','sources/gar-tools/web-simulator/components']
-    items.append('sources/gar-tools/targets/linux-device/runtime/gemini-live/broker.cjs')
+    items=['product.json','sources/gar-my-friend/application','sources/gar-my-friend/firmware','sources/gar-my-friend/shared','sources/gar-my-friend/tools/build-native.sh','sources/gar-my-friend/tools/body.cjs','sources/gar-my-friend/dependencies/gar-servo-pet/src','scripts/run-face.cjs','simulation','hardware','infra','tests/vm-parts.py','sources/gar-tools/targets/linux-device/runtime/gc9a01-output','sources/gar-tools/targets/linux-device/runtime/gc9a01-stub','sources/gar-tools/targets/linux-device/runtime/ili9341-stub','sources/gar-tools/targets/linux-device/runtime/i2c-stub','sources/gar-tools/targets/linux-device/runtime/rotary-input','sources/gar-tools/targets/linux-device/runtime/web-bridge','sources/gar-tools/web-simulator/components']
+    items.extend(('sources/gar-tools/targets/linux-device/runtime/gemini-live/broker.cjs',
+                  'sources/gar-tools/composition/hardware_profiles.py',
+                  'sources/gar-tools/composition/product.py',
+                  'tools/simulation-hardware.py'))
     def keep(info):
         parts=Path(info.name).parts
-        if '.git' in parts or '__pycache__' in parts or 'node_modules' in parts or info.name.startswith('simulator/gar-components'):return None
+        if '.git' in parts or '__pycache__' in parts or 'node_modules' in parts or parts[:3] == ('simulation', 'panel', 'gar-components'):return None
         if info.issym() or info.islnk():raise ValueError('Symlinks are not deployment inputs')
         info.mode=0o755 if info.isdir() else 0o644
         info.uid=info.gid=0
