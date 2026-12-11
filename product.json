@@ -69,6 +69,12 @@
     "hardware/connections.csv"
   ],
   "evv": {
-    "target_build": "scripts/product-target-build.sh"
+    "target_build": "scripts/product-target-build.sh",
+    "simulation_build": ["tools/evv-sim.py", "build"],
+    "simulator": {
+      "run": ["tools/evv-sim.py", "run"],
+      "health_url": "http://127.0.0.1:8793/health",
+      "test": ["tools/evv-sim.py", "test"]
+    }
   }
 }

@@ -1,8 +1,8 @@
 'use strict';
-const fs=require('node:fs');
 const path=require('node:path');
 const {readCsv}=require('../sources/gar-my-friend/application/hardware.cjs');
 const {requestControl}=require('../sources/gar-my-friend/application/friend-control.cjs');
+const {simulatorPaths,requireVirtualI2C}=require('./simulator-paths.cjs');
 const MODES=['forward','backward','stop','lie','stand'];
 function validateBodyInput(value){
   if(!value||Array.isArray(value)||typeof value!=='object'||!MODES.includes(value.mode))throw new Error('Invalid body mode');
@@ -16,11 +16,11 @@ class BodyController{
     this.root=root;this.closed=false;this.enabled=false;
     this.value={ready:false,running:false,stopping:false,mode:'stop',error:null};
     try{
-      if(environment!=='virtualbox-linux'||process.platform!=='linux'||process.arch!=='x64')throw new Error('Body controls require the dedicated x64 Linux simulator');
-      const product=require(path.join(root,'product.json'));
-      const i2c=readCsv(path.join(root,product.hardware.simulation,'i2c.csv'));
-      if(i2c.length!==1||i2c[0].dev!=='/dev/i2c-10'||!fs.statSync('/dev/i2c-10').isCharacterDevice())throw new Error('Virtual I2C device is unavailable');
-      this.socket=path.join(root,'.gar/friend.sock');this.enabled=true;
+      const paths=simulatorPaths(root,environment);
+      const i2c=readCsv(path.join(paths.hardware,'i2c.csv'));
+      if(i2c.length!==1||i2c[0].dev!=='/dev/i2c-10')throw new Error('Virtual I2C binding is unavailable');
+      requireVirtualI2C(i2c[0].dev);
+      this.socket=paths.socket;this.enabled=true;
     }catch(error){this.value.error=error.message;}
   }
   configuration(){const product=require(path.join(this.root,'product.json'));return readCsv(path.join(this.root,product.hardware.physical,'servo-calibration.csv')).map(s=>({name:s.name,channel:Number(s.channel),role:s.role,minPulseUs:Number(s.min_us),maxPulseUs:Number(s.max_us)}));}
