@@ -22,5 +22,5 @@
 `WIRING.md` と `modules/*.md` は配線表の読み方、根拠、未確認事項を説明する資料です。
 配線変更時はCSVを先に修正し、資料もそれに合わせて更新します。
 
-参考にした既存Product: GarStreamRxのcomponents/connections/gpio/spiと、GarServoPetの部品・接続CSV。
+参考にした既存Product: GarStreamRxのcomponents/connections/gpio/spiと、EvvServoPetの部品・接続CSV。
 GAR coreやこれら他のProductは変更していません。

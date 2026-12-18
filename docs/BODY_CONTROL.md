@@ -1,6 +1,6 @@
 # Orange Piの身体モード
 
-GarServoPetで使用したPCA9685＋SG90×4と同じ脚・ホーン・チャンネルを使います。
+EvvServoPetで使用したPCA9685＋SG90×4と同じ脚・ホーン・チャンネルを使います。
 追加のI2C配線は[SERVO_AND_SPEECH.md](SERVO_AND_SPEECH.md)を参照してください。
 WebPanelは液晶・PCA9685・SG90×4を並べ、5モードを仮想I2Cで試せます。
 ロータリーは画面に置きません。[シミュレータの起動・操作](../SIMULATOR.md)

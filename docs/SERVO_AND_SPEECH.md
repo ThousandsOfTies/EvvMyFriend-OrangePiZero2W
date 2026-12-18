@@ -1,4 +1,4 @@
-# 顔・GarServoPet・発話の統合
+# 顔・EvvServoPet・発話の統合
 
 対象は **EvvMyFriend-OrangePiZero2W**。2026-11-02に実機のI2C配線とサーボ動作を確認しました。
 USBシリアル経由で試験用ソフトを手動配置し、接地状態の伏せ・立ち上がりが正常に動いています。
@@ -22,7 +22,7 @@ submoduleから `gar-servoctl` を追加ビルドします。移動制限・校�
 ノブ回転で表情を選び、押すとその表情のセリフを発話し、サーボを短時間中立姿勢へ戻します。
 起動時の自動発話・自動駆動はありません。重複した押下は進行中の出力へ積みません。
 発話中の口パクは再生期間に合わせた周期運動で、音素や波形に同期したリップシンクではありません。
-GarServoPetの空中歩行CLIも同梱されますが、自動反応には使用しません。
+EvvServoPetの空中歩行CLIも同梱されますが、自動反応には使用しません。
 前進・後進・停止・伏せ・立ち上がりの追加CLI/APIと調整用パターンは
 [身体モード](BODY_CONTROL.md)を参照してください。地上での歩行成立は未確認です。
 
@@ -38,7 +38,7 @@ GarServoPetの空中歩行CLIも同梱されますが、自動反応には使用
 | pin 6 / GND | GND |
 
 PCA9685のサーボV+は従来の外部5V電源を使い、GNDを共有します。4サーボの電源を基板から
-供給する構成にはしません。CH0～3と機構を維持してGarServoPetの校正CSVを引き継いでいます。
+供給する構成にはしません。CH0～3と機構を維持してEvvServoPetの校正CSVを引き継いでいます。
 機構・ホーン・チャンネルを組み替えた場合、その校正は再確認が必要です。
 
 board profileはI2C1を `/dev/i2c-1` とするaliasとPI7/PI8のoverlayを持ちます。
@@ -49,7 +49,7 @@ I2C overlayを手動適用して再起動後にPCA9685を認識しています�
 ## ソフトの準備
 
 ```sh
-git switch feature/friend-actuators
+git switch main
 git submodule update --init --recursive
 python3 tools/product.py validate
 python3 tools/product.py build

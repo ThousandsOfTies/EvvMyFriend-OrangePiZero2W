@@ -38,7 +38,7 @@ ARM64 配布バイナリの SPI 描画と仮想サーボ出力を確認し、`ev
 
 ![胴長短足のペンギンのぬいぐるみロボットの完成イメージ。長い卵形の胴の下に、足首まで見える短い脚とオレンジの足。濃紺のカバー、白い顔模様とくちばしを持つ円形ディスプレイ。右側に内部の小型ロボットと取り外したカバー、下側に表情の例を示す。](docs/images/garmyfriend-concept.png)
 
-*目指す姿のコンセプト画像です。身体には既存のGarServoPetの4脚機構を使い、歩行と姿勢を調整します。*
+*目指す姿のコンセプト画像です。身体には既存のEvvServoPetの4脚機構を使い、歩行と姿勢を調整します。*
 
 このリポジトリは **Orange Pi Zero 2W用のProduct** です。表情処理の共通アプリは [evv-app-my-friend](https://github.com/ThousandsOfTies/evv-app-my-friend) に分離し、サブモジュールとして取り込みます。[リポジトリの分担](docs/REPOSITORIES.md)
 
@@ -120,7 +120,7 @@ VM内の `python3 -B tests/vm-parts.py` は、顔アプリを止めたときにB
 
 [操作・再構築手順](SIMULATOR.md) / [設計](DESIGN.md)
 
-## GarServoPet・発話の追加
+## EvvServoPet・発話の追加
 
 PCA9685と4サーボの制御アプリを依存submoduleとして再利用し、顔・中立動作・日本語発話を連動できます。
 身体は前進・後進・停止・伏せ・立ち上がりの5モードをCLI/APIで操作できます。

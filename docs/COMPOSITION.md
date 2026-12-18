@@ -16,7 +16,7 @@
 ## 手元で見る
 
 ```sh
-git clone --recurse-submodules --branch feature/friend-actuators https://github.com/ThousandsOfTies/EvvMyFriend-OrangePiZero2W.git
+git clone --recurse-submodules https://github.com/ThousandsOfTies/EvvMyFriend-OrangePiZero2W.git
 cd EvvMyFriend-OrangePiZero2W
 python tools/product.py describe
 python tools/product.py validate
@@ -24,8 +24,6 @@ python tools/product.py validate
 
 `describe`は実際のsubmoduleのコミット、OS、起動方式、配線ファイル、起動指定を表示します。
 `validate`はProductのGPIO/SPI割当を選択した基板プロファイルと照合します。どちらも実機にアクセスしません。
-基板分離の[ドラフトPR #2](https://github.com/ThousandsOfTies/EvvMyFriend-OrangePiZero2W/pull/2)の上に、身体・発話の追加を重ねています。
-上のコマンドは、追加を含む `feature/friend-actuators` ブランチを選びます。
 
 ## ビルドと生成物
 
