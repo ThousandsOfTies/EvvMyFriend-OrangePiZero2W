@@ -9,7 +9,7 @@ function simulatorPaths(root, environment) {
             effects: path.join(root, '.gar/body-sim'), socket: path.join(root, '.gar/friend.sock')};
   }
   if (environment === 'evv-wsl' && process.arch === 'arm64') {
-    const {GAR_SIM_HARDWARE_DIR: hardware, GAR_SIM_EFFECTS_DIR: effects, GAR_SIM_CONTROL_SOCKET: socket} = process.env;
+    const {EVV_SIM_HARDWARE_DIR: hardware, EVV_SIM_EFFECTS_DIR: effects, EVV_SIM_CONTROL_SOCKET: socket} = process.env;
     if (hardware && effects && socket && [hardware, effects, socket].every(path.isAbsolute)) {
       return {hardware, effects, socket};
     }

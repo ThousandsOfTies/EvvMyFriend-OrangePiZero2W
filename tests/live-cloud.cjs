@@ -4,7 +4,7 @@
 // input form. No provider endpoint, token issuance or App tool is substituted.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-if(process.env.GAR_LIVE_INTEGRATION!=='1'){console.log('SKIP: set GAR_LIVE_INTEGRATION=1 to use the configured Cloud broker');process.exit(0);}
+if(process.env.EVV_LIVE_INTEGRATION!=='1'){console.log('SKIP: set EVV_LIVE_INTEGRATION=1 to use the configured Cloud broker');process.exit(0);}
 const directory=path.resolve(__dirname,'../.gar/tests');fs.mkdirSync(directory,{recursive:true});
 const fixture=path.join(directory,'silence.wav'),samples=48000*10;
 const wav=Buffer.alloc(44+samples*2);wav.write('RIFF');wav.writeUInt32LE(wav.length-8,4);wav.write('WAVEfmt ',8);wav.writeUInt32LE(16,16);wav.writeUInt16LE(1,20);wav.writeUInt16LE(1,22);wav.writeUInt32LE(48000,24);wav.writeUInt32LE(96000,28);wav.writeUInt16LE(2,32);wav.writeUInt16LE(16,34);wav.write('data',36);wav.writeUInt32LE(samples*2,40);fs.writeFileSync(fixture,wav);
@@ -54,7 +54,7 @@ function observe(){
   try{
     page=await browser.newPage({viewport:{width:1100,height:900}});const errors=[];
     page.on('pageerror',()=>errors.push('page_error'));
-    await page.addInitScript(observe);await page.goto(process.env.GAR_PANEL_URL||'http://127.0.0.1:8773/');
+    await page.addInitScript(observe);await page.goto(process.env.EVV_PANEL_URL||'http://127.0.0.1:8773/');
     report.stage='panel_ready';
     await page.waitForFunction(()=>!document.querySelector('#live-start').disabled,null,{timeout:30000});
     await page.click('#live-start');

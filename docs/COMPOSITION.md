@@ -28,7 +28,7 @@ python tools/product.py validate
 ## ビルドと生成物
 
 ```sh
-# Linuxの開発環境で実行。Lyraでは外部SDKの場所をGAR_BOARD_SDKで渡します。
+# Linuxの開発環境で実行。Lyraでは外部SDKの場所をEVV_BOARD_SDKで渡します。
 python3 tools/product.py build
 python3 tools/product.py package --output artifacts/release-example
 ```

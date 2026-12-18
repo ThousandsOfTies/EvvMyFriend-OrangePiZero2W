@@ -35,7 +35,7 @@ python3 tools/simulation-hardware.py
 mkdir -p build
 make -B -C repos/tools/targets/linux-device/runtime/gc9a01-stub CC=gcc BIN="$PWD/build/cuse_spi_gc9a01"
 make -B -C repos/tools/targets/linux-device/runtime/i2c-stub CC=gcc BIN="$PWD/build/cuse_i2c"
-GAR_BUILD_SERVO=1 GAR_TOOLS_ROOT="$PWD/repos/tools" GAR_BUILD_DIR="$PWD/build" CC=gcc CXX=g++ sh repos/app/tools/build-native.sh
+EVV_BUILD_SERVO=1 GAR_TOOLS_ROOT="$PWD/repos/tools" EVV_BUILD_DIR="$PWD/build" CC=gcc CXX=g++ sh repos/app/tools/build-native.sh
 python3 - <<'PY'
 import hashlib, json
 from pathlib import Path
@@ -89,7 +89,7 @@ for name,expected in json.loads(Path('simulator-manifest.json').read_text()).ite
 PY
 mkdir -p .gar
 printf '%s\\n' {shlex.quote(build_id)} > .gar/build-id
-printf 'GAR_BUILD_ID=%s\\n' {shlex.quote(build_id)} > .gar/build.env
+printf 'EVV_BUILD_ID=%s\\n' {shlex.quote(build_id)} > .gar/build.env
 sudo systemctl stop garmyfriend-panel.service garmyfriend.service garmyfriend-devices.service
 if test -d {REMOTE}; then mv {REMOTE} {shlex.quote(staging + '/previous')}; fi
 mv {shlex.quote(staging + '/app')} {REMOTE}

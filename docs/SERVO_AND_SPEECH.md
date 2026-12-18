@@ -60,7 +60,7 @@ python3 tools/product.py package --output artifacts/friend-with-outputs
 実機用バイナリとPC向け検証バイナリはreceiptで区別し、PC版は実機用として包装しません。
 systemd serviceは宣言した `i2c`・`audio` groupを使い、停止要求ファイル用に
 `/run/garmyfriend-orangepi-zero2w/` を作成します。Native controllerを別ターミナルから
-停止する場合も `GAR_SERVO_STOP_FILE=/run/garmyfriend-orangepi-zero2w/servo.stop` を指定します。
+停止する場合も `EVV_SERVO_STOP_FILE=/run/garmyfriend-orangepi-zero2w/servo.stop` を指定します。
 
 ## 音声出力
 

@@ -8,8 +8,8 @@ ConditionPathExists=/home/gar/GarMyFriend-OrangePiZero2W/scripts/run-face.cjs
 Type=simple
 User=gar
 WorkingDirectory=/home/gar/GarMyFriend-OrangePiZero2W
-Environment=GAR_EFFECTS_DIR=/home/gar/GarMyFriend-OrangePiZero2W/.gar/body-sim
-Environment=GAR_FRIEND_CONTROL_SOCKET=/home/gar/GarMyFriend-OrangePiZero2W/.gar/friend.sock
+Environment=EVV_EFFECTS_DIR=/home/gar/GarMyFriend-OrangePiZero2W/.gar/body-sim
+Environment=EVV_FRIEND_CONTROL_SOCKET=/home/gar/GarMyFriend-OrangePiZero2W/.gar/friend.sock
 EnvironmentFile=-/home/gar/GarMyFriend-OrangePiZero2W/.gar/build.env
 ExecStart=/usr/bin/node scripts/run-face.cjs
 Restart=on-failure

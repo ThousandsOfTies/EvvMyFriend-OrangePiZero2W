@@ -60,7 +60,7 @@ USBスピーカーのALSA音量は初回に0だったため、30%へ変更しま
 状態はメモリー内だけに持ち、起動・再接続で破棄します。
 
 実機は [90-live-body-voice.conf](../infra/orangepi-zero2w/90-live-body-voice.conf) の
-`GAR_FRIEND_START_POSE=ask` を使い、通常の起動と接続更新で同じ流れを実行します。
+`EVV_FRIEND_START_POSE=ask` を使い、通常の起動と接続更新で同じ流れを実行します。
 4サーボの既存の校正値と動作列は維持します。前後進は約4秒の脚振り1周期です。
 コンソールで姿勢を指定したり、毎回sudoで有効化したりする必要はありません。
 
@@ -74,7 +74,7 @@ USBスピーカーのALSA音量は初回に0だったため、30%へ変更しま
 Productの [live-body-session.sh](../infra/orangepi-zero2w/live-body-session.sh) が、
 動作確認済みのCSVを `/run/garmyfriend-live-body/` へ複製してservo行だけを有効にします。
 校正値・動作列は変更しません。サービスにI2Cアクセス権と書き込み用の一時領域を追加し、
-`GAR_FRIEND_LIVE_BODY=1` と、利用者が確認した `GAR_FRIEND_START_POSE=stand` を渡します。
+`EVV_FRIEND_LIVE_BODY=1` と、利用者が確認した `EVV_FRIEND_START_POSE=stand` を渡します。
 有効化処理自体は動作命令を送りません。
 
 設定は `/run/systemd/system/garmyfriend.service.d/90-live-body-session.conf` に置き、
@@ -181,12 +181,12 @@ USB音声には `TSK95K` を指定しています。
   本番は `hometeacher-api-00051-z58`、APIコミットは `dca1eb81b352cbf052e0385c44c0d3393bb5b598`。
 - 同日、新しい会話指示を実機へ反映。適用した2ファイルのSHA-256一致、サービスの
   `active/running`・再起動回数0、`ready` → `listening` → `speaking` とLCD描画の継続を確認。
-  このプロンプト更新時点では `GAR_FRIEND_LIVE_BODY=0` を保ち、サーボ設定・音声の合図音・配線CSVは変更していません。
+  このプロンプト更新時点では `EVV_FRIEND_LIVE_BODY=0` を保ち、サーボ設定・音声の合図音・配線CSVは変更していません。
 - その後、利用者の開始姿勢確認を受け、現在の会話だけ身体操作を有効化。
   PCA9685を読み取りで確認し、4サーボの校正・有限動作データを検証。初回の読み取りに
   一時的な通信エラーが出たため再確認し、続く3回の読み取りは成功しました。
   有効化後はアプリの状態で `body.ready=true`、サービスの `active/running` と
-  再起動回数0、`GAR_FRIEND_LIVE_BODY=1`、開始姿勢 `stand` を確認。
+  再起動回数0、`EVV_FRIEND_LIVE_BODY=1`、開始姿勢 `stand` を確認。
   利用者が音声で「伏せて」と指示し、実際に伏せたことを確認しました。
 - 2026-11-04、音声で現在姿勢を確認する処理を常設。アプリの自動テストは39件成功・
   Linuxソケット専用1件はWindowsで対象外。姿勢未確認・誤った確認・同じ返答内での動作・
@@ -196,7 +196,7 @@ USB音声には `TSK95K` を指定しています。
   一度だけ仮の制御処理を呼ぶことを確認。停止後の「立って」は再確認を求めました。
   この試験ではマイク・スピーカー・実機サーボは使っていません。
 - 実機へ反映後、サービスの `active/running`・再起動回数0、アプリの `body.ready=true`、
-  `GAR_FRIEND_START_POSE=ask` と `ready` → `listening` → `speaking`、LCD描画継続を確認。
+  `EVV_FRIEND_START_POSE=ask` と `ready` → `listening` → `speaking`、LCD描画継続を確認。
   旧一時drop-inを外し、再起動後にも残る常設drop-inと既存の校正CSVを使います。
   初回は接続後の導入確認で元に戻り、確認処理を見直して `-r2` へ反映しました。
 - 利用者が実物の現在姿勢を音声で伝え、その後の新しい動作指示で実際に脚が動くことを確認。

@@ -126,14 +126,14 @@ async function microphoneDenied(page){
   const friend=new FriendRuntime({servo:{async perform(){return true;}}});
   const bridge={frame:Buffer.alloc(115200),frameId:'fixture',status(){return {displayReady:true,frameId:this.frameId};},state(){return {io:this.status()};},close(){}};
   const body={enabled:true,state:()=>friend.status().body,configuration:()=>[],call:input=>execute(friend,input),async close(){}};
-  let url=process.env.GAR_PANEL_URL;
+  let url=process.env.EVV_PANEL_URL;
   if(!url){server=createSimulatorServer({deviceBridge:bridge,bodyController:body,liveCredentials:async()=>({ephemeralToken:'auth_tokens/fake-local',model:'gemini-3.8-live',apiVersion:'v1alpha',expiresAt:new Date(Date.now()+1800000).toISOString()})});await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));url=`http://127.0.0.1:${server.address().port}`;}
   const browser=await chromium.launch({channel:process.platform==='win32'?'msedge':undefined,headless:true,args:['--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream','--mute-audio']});
   try{
     const page=await browser.newPage({viewport:{width:1100,height:900}});
-    await exercise(page,url,{native:!!process.env.GAR_PANEL_URL});
-    if(!process.env.GAR_PANEL_URL){await microphoneDenied(page);await delayedPreviousReply(page);}
-    fs.mkdirSync('artifacts',{recursive:true});await page.setViewportSize({width:1100,height:900});await page.screenshot({path:process.env.GAR_PANEL_URL?'artifacts/live-vm.png':'artifacts/live-fixture.png',fullPage:true});
+    await exercise(page,url,{native:!!process.env.EVV_PANEL_URL});
+    if(!process.env.EVV_PANEL_URL){await microphoneDenied(page);await delayedPreviousReply(page);}
+    fs.mkdirSync('artifacts',{recursive:true});await page.setViewportSize({width:1100,height:900});await page.screenshot({path:process.env.EVV_PANEL_URL?'artifacts/live-vm.png':'artifacts/live-fixture.png',fullPage:true});
     console.log('PASS: fake Gemini session + browser microphone/speaker + App expression/body tools + stop + ephemeral Cloud authentication + responsive layout');
   }finally{await browser.close();if(server){server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}}
 })().catch(error=>{console.error(error);process.exitCode=1;});

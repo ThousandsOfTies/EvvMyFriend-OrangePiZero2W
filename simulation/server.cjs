@@ -21,9 +21,9 @@ function createSimulatorServer({root=path.resolve(__dirname,'..'),deviceBridge,b
   root=fs.realpathSync(root);
   const bridge=deviceBridge||new DeviceBridge(),origin=parsePublicOrigin(publicOrigin);
   const body=bodyController||new BodyController({root,environment});
-  if(liveCredentials===undefined&&process.env.GAR_LIVE_BROKER_CONFIG){
+  if(liveCredentials===undefined&&process.env.EVV_LIVE_BROKER_CONFIG){
     const {loadProfile,requestToken}=require('../repos/tools/targets/linux-device/runtime/gemini-live/broker.cjs');
-    liveCredentials=({signal})=>requestToken(loadProfile(process.env.GAR_LIVE_BROKER_CONFIG),{signal});
+    liveCredentials=({signal})=>requestToken(loadProfile(process.env.EVV_LIVE_BROKER_CONFIG),{signal});
   }
   const live=new LiveController(body,{credentials:liveCredentials});
   const stream=new PanelStream({bridge,body,live});
@@ -46,7 +46,7 @@ function createSimulatorServer({root=path.resolve(__dirname,'..'),deviceBridge,b
           if(req.method==='HEAD'){res.writeHead(200,{'Content-Type':'text/event-stream'});return res.end();}
           stream.add(req,res);return;
         }
-        if(route==='/health'){await body.refresh?.();return json(200,{ok:bridge.status().displayReady,product:'orange-pi-face-lab',pid:process.pid,buildId:process.env.GAR_BUILD_ID||null,appBuildId:body.buildId||null,host,io:bridge.status()});}
+        if(route==='/health'){await body.refresh?.();return json(200,{ok:bridge.status().displayReady,product:'orange-pi-face-lab',pid:process.pid,buildId:process.env.EVV_BUILD_ID||null,appBuildId:body.buildId||null,host,io:bridge.status()});}
         if(route==='/api/state'){await body.refresh?.();return json(200,{...bridge.state(),body:body.state(),live:live.state()});}
         if(route==='/api/body/config')return json(200,{servos:body.configuration()});
         if(route==='/api/io/frame'){

@@ -117,7 +117,7 @@ VM側は200ms間隔で最新出力を確認し、変化した状態・画素だ�
 ```powershell
 npm test
 node --test repos/tools/web-simulator/tests/audio-live.test.mjs
-$env:GAR_PANEL_URL='http://127.0.0.1:8773/'
+$env:EVV_PANEL_URL='http://127.0.0.1:8773/'
 npm run test:live
 npm run test:vm
 ```

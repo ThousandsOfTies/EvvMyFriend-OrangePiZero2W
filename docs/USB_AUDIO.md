@@ -255,7 +255,7 @@ PC側の再生をミュートしています。Googleへの接続・認証・モ
 件数・ツール状態・結果再送数のみを `.gar/tests/live-cloud-result.json` へ記録します。
 
 ```powershell
-$env:GAR_LIVE_INTEGRATION='1'
+$env:EVV_LIVE_INTEGRATION='1'
 node tests/live-cloud.cjs
-Remove-Item Env:GAR_LIVE_INTEGRATION
+Remove-Item Env:EVV_LIVE_INTEGRATION
 ```

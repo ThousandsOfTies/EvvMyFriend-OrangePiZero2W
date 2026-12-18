@@ -4,7 +4,7 @@ cd /home/gar/GarMyFriend-OrangePiZero2W
 mkdir -p build /home/gar/.config/garmyfriend
 make -B -C repos/tools/targets/linux-device/runtime/gc9a01-stub CC=gcc BIN=/home/gar/GarMyFriend-OrangePiZero2W/build/cuse_spi_gc9a01
 make -B -C repos/tools/targets/linux-device/runtime/i2c-stub CC=gcc BIN="$PWD/build/cuse_i2c"
-GAR_BUILD_SERVO=1 GAR_TOOLS_ROOT="$PWD/repos/tools" GAR_BUILD_DIR="$PWD/build" CC=gcc CXX=g++ sh repos/app/tools/build-native.sh
+EVV_BUILD_SERVO=1 GAR_TOOLS_ROOT="$PWD/repos/tools" EVV_BUILD_DIR="$PWD/build" CC=gcc CXX=g++ sh repos/app/tools/build-native.sh
 sudo install -m 0644 infra/virtualbox/garmyfriend.service /etc/systemd/system/
 sudo install -m 0644 infra/virtualbox/garmyfriend-panel.service /etc/systemd/system/
 sudo install -m 0644 infra/virtualbox/garmyfriend-devices.service /etc/systemd/system/

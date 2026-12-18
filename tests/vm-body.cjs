@@ -2,7 +2,7 @@
 const {chromium} = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const url = process.env.GAR_PANEL_URL || JSON.parse(fs.readFileSync('.gar/vm/panel.json')).url;
+const url = process.env.EVV_PANEL_URL || JSON.parse(fs.readFileSync('.gar/vm/panel.json')).url;
 
 (async () => {
   const browser = await chromium.launch({channel: process.platform === 'win32' ? 'msedge' : undefined, headless: true});

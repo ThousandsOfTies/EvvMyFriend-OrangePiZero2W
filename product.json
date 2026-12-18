@@ -22,7 +22,7 @@
       "gar-servoctl"
     ],
     "environment": {
-      "GAR_BUILD_SERVO": "1"
+      "EVV_BUILD_SERVO": "1"
     }
   },
   "launch": {

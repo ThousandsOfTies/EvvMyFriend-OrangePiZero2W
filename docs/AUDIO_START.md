@@ -30,12 +30,12 @@ PCMの最大振幅をフルスケールの5%以内にし、残り170msは無音�
 
 ```ini
 [Service]
-Environment=GAR_AUDIO_PLAYBACK_LEAD_IN_MS=250
-Environment=GAR_AUDIO_PLAYBACK_CUE=1
+Environment=EVV_AUDIO_PLAYBACK_LEAD_IN_MS=250
+Environment=EVV_AUDIO_PLAYBACK_CUE=1
 ```
 
-合図音だけを外す場合は `GAR_AUDIO_PLAYBACK_CUE=0`、先行区間も外す場合は
-さらに `GAR_AUDIO_PLAYBACK_LEAD_IN_MS=0` にして、サービスを再起動します。
+合図音だけを外す場合は `EVV_AUDIO_PLAYBACK_CUE=0`、先行区間も外す場合は
+さらに `EVV_AUDIO_PLAYBACK_LEAD_IN_MS=0` にして、サービスを再起動します。
 編集・再起動には実機の管理者認証が必要です。
 
 ## 所有範囲と確認

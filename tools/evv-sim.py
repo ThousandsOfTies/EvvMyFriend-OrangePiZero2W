@@ -73,18 +73,18 @@ def run():
         socket = sim.directory / "friend.sock"
         env = {
             "GAR_SIM_ENVIRONMENT": "evv-wsl",
-            "GAR_SIM_HARDWARE_DIR": str(sim.hardware),
-            "GAR_SIM_EFFECTS_DIR": str(effects),
-            "GAR_SIM_CONTROL_SOCKET": str(socket),
-            "GAR_BIN_DIR": str(BINARIES),
-            "GAR_BUILD_ID": hashes["device-output"],
-            "GAR_FRIEND_LIVE": "0",
-            "GAR_LIVE_BROKER_CONFIG": "",
+            "EVV_SIM_HARDWARE_DIR": str(sim.hardware),
+            "EVV_SIM_EFFECTS_DIR": str(effects),
+            "EVV_SIM_CONTROL_SOCKET": str(socket),
+            "EVV_BIN_DIR": str(BINARIES),
+            "EVV_BUILD_ID": hashes["device-output"],
+            "EVV_FRIEND_LIVE": "0",
+            "EVV_LIVE_BROKER_CONFIG": "",
             "ROBOT_PANEL_ORIGIN": "",
         }
         subprocess.run(["node", str(ROOT / "simulation/prepare-effects.cjs")], env={**sim.env, **env}, check=True)
         sim.launch(["node", str(BUNDLE / PRODUCT["launch"]["entrypoint"])],
-                   env={**env, "GAR_EFFECTS_DIR": str(effects), "GAR_FRIEND_CONTROL_SOCKET": str(socket)})
+                   env={**env, "EVV_EFFECTS_DIR": str(effects), "EVV_FRIEND_CONTROL_SOCKET": str(socket)})
         sim.launch(["node", str(ROOT / "simulation/server.cjs"), "--port", str(endpoint(HEALTH).port)], env=env)
         until(lambda: healthy(HEALTH), children=sim.children)
         sim.wait()

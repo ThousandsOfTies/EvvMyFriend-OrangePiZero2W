@@ -86,10 +86,10 @@ Restart=no
 SupplementaryGroups=i2c
 RuntimeDirectory=garmyfriend-orangepi-zero2w garmyfriend-live-body
 RuntimeDirectoryMode=0750
-Environment=GAR_FRIEND_LIVE_BODY=1
-Environment=GAR_FRIEND_START_POSE=$pose
-Environment=GAR_EFFECTS_DIR=$runtime
-Environment=GAR_FRIEND_CONTROL_SOCKET=$runtime/control.sock
+Environment=EVV_FRIEND_LIVE_BODY=1
+Environment=EVV_FRIEND_START_POSE=$pose
+Environment=EVV_EFFECTS_DIR=$runtime
+Environment=EVV_FRIEND_CONTROL_SOCKET=$runtime/control.sock
 ExecStartPre=/usr/bin/test -f $runtime/confirmed-$pose
 ExecStartPre=/usr/bin/rm $runtime/confirmed-$pose
 CONF

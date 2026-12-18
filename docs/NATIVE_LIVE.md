@@ -120,7 +120,7 @@ node scripts/live.cjs start --duplex
 
 入力は16kHz・出力は24kHzのmono PCM16です。録音WAVを作らずメモリー上で送受信し、
 再生キューは最大60秒分に制限します。Gemini通信はWebPanelと同じプロトコルで、
-モデルと声は共通アプリの既定値を使います。必要なら `GAR_GEMINI_MODEL` / `GAR_GEMINI_VOICE` で指定します。
+モデルと声は共通アプリの既定値を使います。必要なら `EVV_GEMINI_MODEL` / `EVV_GEMINI_VOICE` で指定します。
 Geminiの利用料金・割当が適用されます。実機を停止するには端末のCtrl+Cを使います。
 
 ## 開発者向け検証
