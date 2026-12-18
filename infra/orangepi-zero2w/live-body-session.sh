@@ -38,7 +38,7 @@ test "$probe_ready" = 1
 "$node" - "$base" "$hardware" "$pose" <<'NODE'
 const path=require('node:path');
 const [base,hardware,from]=process.argv.slice(2);
-const {loadBodyMotions,planBodyMotion}=require(path.join(base,'sources/gar-my-friend/application/body-motion.cjs'));
+const {loadBodyMotions,planBodyMotion}=require(path.join(base,'repos/app/application/body-motion.cjs'));
 const body=loadBodyMotions(hardware);
 for(const mode of ['forward','backward','lie','stand'])planBodyMotion(body,mode,{from});
 console.log('Calibrated finite motion plans validated without moving the servos');
@@ -106,7 +106,7 @@ test "$ready" = 1
 "$node" - "$base" "$runtime/control.sock" <<'NODE'
 const path=require('node:path');
 const [base,socket]=process.argv.slice(2);
-const {requestControl}=require(path.join(base,'sources/gar-my-friend/application/friend-control.cjs'));
+const {requestControl}=require(path.join(base,'repos/app/application/friend-control.cjs'));
 requestControl(socket,{type:'state'}).then(state=>{
   if(!state.body.ready)throw new Error('Servo output was not enabled');
   console.log(JSON.stringify(state));

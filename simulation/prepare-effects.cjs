@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs');
 const path=require('node:path');
-const {readCsv}=require('../sources/gar-my-friend/application/hardware.cjs');
+const {readCsv}=require('../repos/app/application/hardware.cjs');
 const {simulatorPaths,requireVirtualI2C}=require('./simulator-paths.cjs');
 function prepare(root){
   const {hardware,effects:directory}=simulatorPaths(root,process.env.GAR_SIM_ENVIRONMENT||'virtualbox-linux');

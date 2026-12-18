@@ -2,7 +2,6 @@
 
 ## Embedded Workbench
 
-This Product is based on [`GarMyFriend-OrangePiZero2W`](https://github.com/ThousandsOfTies/GarMyFriend-OrangePiZero2W).
 `product.json` pins the existing application, board and shared tools through
 Git submodules. The Product keeps the board profile and wiring used by the
 original deployment and simulation tools.
@@ -28,9 +27,9 @@ These build commands produce local artifacts. See the original Product instructi
 ARM64 配布バイナリの SPI 描画と仮想サーボ出力を確認し、`evv product sim stop` で終了します。
 シミュレーションには、先に作ったターゲットパッケージ内の ELF を使います。
 
-## GarMyFriend-OrangePiZero2W
+## EvvMyFriend-OrangePiZero2W
 <!-- board-composition -->
-このProductは **アプリ + gar-tools + 基板定義** の3つをsubmoduleで組み合わせます。
+このProductは **アプリ + evv-tools + 基板定義** の3つをsubmoduleで組み合わせます。
 組み立て指定は[product.json](product.json)、所有範囲と生成物は[構成の説明](docs/COMPOSITION.md)で確認できます。
 `npm run compose`で現在選んでいる部品と版を表示します。
 
@@ -41,7 +40,7 @@ ARM64 配布バイナリの SPI 描画と仮想サーボ出力を確認し、`ev
 
 *目指す姿のコンセプト画像です。身体には既存のGarServoPetの4脚機構を使い、歩行と姿勢を調整します。*
 
-このリポジトリは **Orange Pi Zero 2W用のProduct** です。表情処理の共通アプリは [gar-my-friend](https://github.com/ThousandsOfTies/gar-my-friend) に分離し、サブモジュールとして取り込みます。[リポジトリの分担](docs/REPOSITORIES.md)
+このリポジトリは **Orange Pi Zero 2W用のProduct** です。表情処理の共通アプリは [evv-app-my-friend](https://github.com/ThousandsOfTies/evv-app-my-friend) に分離し、サブモジュールとして取り込みます。[リポジトリの分担](docs/REPOSITORIES.md)
 
 ## まずは顔から
 
@@ -95,17 +94,17 @@ Cloudflare Quick TunnelのURLは再発行すると変わります。開発用の
 
 | 場所 | 役割 |
 | --- | --- |
-| `sources/gar-my-friend/application/` | 表情の選択、アニメーション、GPIO入力、SPIへの描画出力。HTTPやWebPanelに依存しない |
+| `repos/app/application/` | 表情の選択、アニメーション、GPIO入力、SPIへの描画出力。HTTPやWebPanelに依存しない |
 | `simulation/` | 仮想GPIOへの入力と、ドライバが受け取った画素の中継。表情の意味を持たない |
 | `simulation/panel/` | 共通の液晶・PCA9685・SG90・音声部品と、Gemini Live・Productの操作を接続するWebPanel |
 | `hardware/` | 部品・実機配線と、VM 用の接続設定の差分 |
-| `sources/gar-tools/` | 共有Web Components、GPIO入力、CUSEドライバ、汎用Bridgeのsubmodule |
-| `sources/gar-my-friend/shared/`、`sources/gar-my-friend/firmware/` | 表情データとC++描画コア |
+| `repos/tools/` | 共有Web Components、GPIO入力、CUSEドライバ、汎用Bridgeのsubmodule |
+| `repos/app/shared/`、`repos/app/firmware/` | 表情データとC++描画コア |
 | `scripts/run-face.cjs` | ProductのCSVとバイナリーを共通アプリへ渡す起動口 |
 | `infra/virtualbox/`、`tools/vm.py` | 専用VMとサービスの構築・配布 |
 | `infra/orangepi-zero2w/` | 共通の構成エンジンへの互換入口。基板データは独立submodule |
 
-クローンは `git clone --recurse-submodules https://github.com/ThousandsOfTies/GarMyFriend-OrangePiZero2W.git`。実行アプリはNode.js 18以上とLinuxのGPIO v2・SPIを利用します。実機ではNode.js 24.22.1 ARM64を使用し、GPIO/SPIの割り当て、ノブ入力、液晶の顔表示を確認済みです。
+クローンは `git clone --recurse-submodules https://github.com/ThousandsOfTies/EvvMyFriend-OrangePiZero2W.git`。実行アプリはNode.js 18以上とLinuxのGPIO v2・SPIを利用します。実機ではNode.js 24.22.1 ARM64を使用し、GPIO/SPIの割り当て、ノブ入力、液晶の顔表示を確認済みです。
 
 ## 検証
 

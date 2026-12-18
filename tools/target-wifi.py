@@ -40,7 +40,7 @@ if transport == "ssh":
         usbHostAddress=connection["gateway"],
         resultDirectory=str(root / ".gar/network"),
     )
-recipe = root / "sources/gar-tools/targets/linux-device/provisioning/wifi/setup.py"
+recipe = root / "repos/tools/targets/linux-device/provisioning/wifi/setup.py"
 if args.repair_host:
     import ipaddress
 

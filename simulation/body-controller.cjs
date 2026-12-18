@@ -1,7 +1,7 @@
 'use strict';
 const path=require('node:path');
-const {readCsv}=require('../sources/gar-my-friend/application/hardware.cjs');
-const {requestControl}=require('../sources/gar-my-friend/application/friend-control.cjs');
+const {readCsv}=require('../repos/app/application/hardware.cjs');
+const {requestControl}=require('../repos/app/application/friend-control.cjs');
 const {simulatorPaths,requireVirtualI2C}=require('./simulator-paths.cjs');
 const MODES=['forward','backward','stop','lie','stand'];
 function validateBodyInput(value){

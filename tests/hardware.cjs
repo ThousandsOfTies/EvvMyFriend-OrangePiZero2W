@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 const path=require('node:path');
 const {execFileSync}=require('node:child_process');
 const product=require('../product.json');
-const {loadHardware,readCsv}=require('../sources/gar-my-friend/application/hardware.cjs');
+const {loadHardware,readCsv}=require('../repos/app/application/hardware.cjs');
 const root=path.resolve(__dirname,'..');
 
 test('Product binds the same application to VM and verified Orange Pi CSV profiles',()=>{

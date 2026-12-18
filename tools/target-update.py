@@ -21,12 +21,12 @@ settings = {
     "architecture": "aarch64",
     "validateImports": True,
     "files": [
-        "sources/gar-my-friend/application/friend-control.cjs",
-        "sources/gar-my-friend/application/conversation.cjs",
-        "sources/gar-my-friend/application/live-session.cjs",
-        "sources/gar-tools/web-simulator/components/gemini-live.mjs",
+        "repos/app/application/friend-control.cjs",
+        "repos/app/application/conversation.cjs",
+        "repos/app/application/live-session.cjs",
+        "repos/tools/web-simulator/components/gemini-live.mjs",
     ],
-    "sourceRepositories": ["sources/gar-my-friend", "sources/gar-tools"],
+    "sourceRepositories": ["repos/app", "repos/tools"],
     "title": "Orange Pi - conversation reply update",
     "heading": "返答が重なる問題の修正を実機へ反映します",
     "description": "会話ファイルだけを更新します。会話が再接続し、現在の姿勢を尋ね直します。",
@@ -37,7 +37,7 @@ settings = {
     "successMessage": "会話の修正を反映しました。動作確認へ進みます。",
 }
 provider = (
-    root / "sources/gar-tools/targets/linux-device/provisioning/runtime-update/cli.py"
+    root / "repos/tools/targets/linux-device/provisioning/runtime-update/cli.py"
 )
 raise SystemExit(
     subprocess.call(

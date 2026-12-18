@@ -3,8 +3,8 @@ const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const {createSimulatorServer}=require('../simulation/server.cjs');
-const {config,execute}=require('../sources/gar-my-friend/application/friend-control.cjs');
-const {FriendRuntime}=require('../sources/gar-my-friend/application/friend-runtime.cjs');
+const {config,execute}=require('../repos/app/application/friend-control.cjs');
+const {FriendRuntime}=require('../repos/app/application/friend-runtime.cjs');
 
 function fakeLive(){
   window.testLive={sent:[],errors:[],urls:[]};

@@ -1,6 +1,6 @@
 # Orange Pi Zero 2W の実機用構成
 
-基板の資源・OS・toolchain・起動順は`sources/board-orangepi-zero2w/`が所有します。
+基板の資源・OS・toolchain・起動順は`repos/board/`が所有します。
 Productの指定は`product.json`と`hardware/orangepi-zero2w/`に残します。
 `build.sh`と`install.sh`は共有処理への互換入口です。[構成と新しい生成物](../../docs/COMPOSITION.md)を参照してください。
 

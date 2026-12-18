@@ -97,7 +97,7 @@ mode,frame,step_ms,hold_ms,front-left,front-right,rear-left,rear-right
 具体的な角度・配線はアプリに埋め込みません。今後のLLM連動もこの5つの意味的な
 命令へ接続できますが、LLMの接続自体は今回の変更には含みません。
 
-`dependencies/gar-servo-pet` の `sequence` 命令が既存の速度制限・校正チェック・
+`dependencies/servo-pet` の `sequence` 命令が既存の速度制限・校正チェック・
 割り込み・I2C排他・FULL_OFFを担当します。`air-walk`の空中試験制約は変更していません。
 
 ## 検証範囲

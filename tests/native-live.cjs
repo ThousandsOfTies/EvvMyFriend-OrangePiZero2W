@@ -2,9 +2,9 @@
 const test=require('node:test'),assert=require('node:assert/strict');
 const fs=require('node:fs/promises'),os=require('node:os'),path=require('node:path');
 const {pathToFileURL}=require('node:url');
-const {AlsaDuplex}=require('../sources/gar-tools/targets/linux-device/runtime/alsa-audio/duplex.cjs');
-const {LiveSession}=require('../sources/gar-my-friend/application/live-session.cjs');
-const {FriendRuntime}=require('../sources/gar-my-friend/application/friend-runtime.cjs');
+const {AlsaDuplex}=require('../repos/tools/targets/linux-device/runtime/alsa-audio/duplex.cjs');
+const {LiveSession}=require('../repos/app/application/live-session.cjs');
+const {FriendRuntime}=require('../repos/app/application/friend-runtime.cjs');
 
 test('Linux raw ALSA processes and shared Gemini protocol complete a native voice turn', {skip:process.platform!=='linux'},async t=>{
   const root=await fs.mkdtemp(path.join(os.tmpdir(),'friend-live-'));t.after(()=>fs.rm(root,{recursive:true,force:true}));
@@ -30,7 +30,7 @@ if(process.argv[2]==='capture'){
     deliver(value){this.onmessage?.({data:JSON.stringify(value)});}
     close(){this.readyState=3;}
   }
-  const {GeminiLive}=await import(pathToFileURL(path.resolve('sources/gar-tools/web-simulator/components/gemini-live.mjs')).href);
+  const {GeminiLive}=await import(pathToFileURL(path.resolve('repos/tools/web-simulator/components/gemini-live.mjs')).href);
   const audio=new AlsaDuplex({capture:'mic',playback:'speaker',spawnProcess:(cmd,args,options)=>spawn(cmd,args,{...options,env:{...process.env,PATH:root+path.delimiter+process.env.PATH}})});
   const friend=new FriendRuntime(),session=new LiveSession({friend,audio,createClient:options=>new GeminiLive({...options,socketFactory:()=>new Socket()}),onFailure:error=>failures.push(error)});
   const until=async predicate=>{for(let i=0;i<150;i++){if(await predicate())return;await new Promise(resolve=>setTimeout(resolve,20));}assert.fail('Native audio update timed out');};

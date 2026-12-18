@@ -5,8 +5,8 @@ const http=require('node:http');
 const {once}=require('node:events');
 const {createSimulatorServer}=require('../simulation/server.cjs');
 const {LiveController}=require('../simulation/live-controller.cjs');
-const {FriendRuntime}=require('../sources/gar-my-friend/application/friend-runtime.cjs');
-const {execute}=require('../sources/gar-my-friend/application/friend-control.cjs');
+const {FriendRuntime}=require('../repos/app/application/friend-runtime.cjs');
+const {execute}=require('../repos/app/application/friend-control.cjs');
 const {createGunzip}=require('node:zlib');
 const fakeCredentials=async()=>({ephemeralToken:'auth_tokens/test-only',model:'gemini-3.8-live',apiVersion:'v1alpha',expiresAt:new Date(Date.now()+1800000).toISOString()});
 

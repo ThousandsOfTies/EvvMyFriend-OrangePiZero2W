@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 action = sys.argv[1]
 connection = json.loads((ROOT / ".gar/network/connection.json").read_text(encoding="utf-8"))
 directory = ROOT / ".gar/network"
-source = ROOT / "sources/gar-tools/targets/linux-device/runtime/alsa-audio/probe.py"
+source = ROOT / "repos/tools/targets/linux-device/runtime/alsa-audio/probe.py"
 settings = {
     "action": action,
     "card": "TSK95K",
@@ -19,7 +19,7 @@ settings = {
     "volume": 30,
 }
 if action == "network-status":
-    source = ROOT / "sources/gar-tools/targets/linux-device/runtime/network/probe.py"
+    source = ROOT / "repos/tools/targets/linux-device/runtime/network/probe.py"
     settings = {
         "interface": "wlan0",
         "checkUrl": "https://hometeacher-api-n5ja4qrrqq-an.a.run.app/",

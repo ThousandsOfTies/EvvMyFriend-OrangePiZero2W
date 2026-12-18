@@ -115,9 +115,9 @@ VMは1GB・1vCPU・16GBディスクです。鍵・VMディスク・URLは `.gar/
 キーボード操作・320/760/1440pxの表示を確認します。`npm run test:vm` は実際のC/CUSE経路で
 5モード、校正範囲内のPWM変化、途中停止、終了時のFULL_OFFとSPI画素の一致を確認します。
 
-共有部品は `sources/gar-tools/web-simulator/components/` の `display.mjs`、`pca9685.js`、
+共有部品は `repos/tools/web-simulator/components/` の `display.mjs`、`pca9685.js`、
 `sg90.js` を再利用します。部品の内部DOM/CSSはProduct側へコピーしません。
-共有部品の独立した2インスタンスの確認は `node --test sources/gar-tools/web-simulator/tests/servo-components.test.mjs`。
+共有部品の独立した2インスタンスの確認は `node --test repos/tools/web-simulator/tests/servo-components.test.mjs`。
 配線・校正・モード・コマンドの接続はProduct adapterに置きます。
 
 カーネル更新後に `gpio-sim` が見つからない場合は、VM内で

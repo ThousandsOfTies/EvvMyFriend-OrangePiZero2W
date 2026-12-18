@@ -1,9 +1,9 @@
-[submodule "sources/gar-tools"]
-	path = sources/gar-tools
-	url = https://github.com/ThousandsOfTies/gar-tools
-[submodule "sources/gar-my-friend"]
-	path = sources/gar-my-friend
-	url = https://github.com/ThousandsOfTies/gar-my-friend.git
-[submodule "sources/board-orangepi-zero2w"]
-	path = sources/board-orangepi-zero2w
-	url = https://github.com/ThousandsOfTies/gar-board-orangepi-zero2w.git
+[submodule "repos/tools"]
+	path = repos/tools
+	url = https://github.com/ThousandsOfTies/evv-tools
+[submodule "repos/app"]
+	path = repos/app
+	url = https://github.com/ThousandsOfTies/evv-app-my-friend.git
+[submodule "repos/board"]
+	path = repos/board
+	url = https://github.com/ThousandsOfTies/evv-board-orangepi-zero2w.git

@@ -41,10 +41,10 @@ def ensure_running():
 
 def archive():
     STATE.mkdir(parents=True,exist_ok=True)
-    items=['product.json','sources/gar-my-friend/application','sources/gar-my-friend/firmware','sources/gar-my-friend/shared','sources/gar-my-friend/tools/build-native.sh','sources/gar-my-friend/tools/body.cjs','sources/gar-my-friend/dependencies/gar-servo-pet/src','scripts/run-face.cjs','simulation','hardware','infra','tests/vm-parts.py','sources/gar-tools/targets/linux-device/runtime/gc9a01-output','sources/gar-tools/targets/linux-device/runtime/gc9a01-stub','sources/gar-tools/targets/linux-device/runtime/ili9341-stub','sources/gar-tools/targets/linux-device/runtime/i2c-stub','sources/gar-tools/targets/linux-device/runtime/rotary-input','sources/gar-tools/targets/linux-device/runtime/web-bridge','sources/gar-tools/web-simulator/components']
-    items.extend(('sources/gar-tools/targets/linux-device/runtime/gemini-live/broker.cjs',
-                  'sources/gar-tools/composition/hardware_profiles.py',
-                  'sources/gar-tools/composition/product.py',
+    items=['product.json','repos/app/application','repos/app/firmware','repos/app/shared','repos/app/tools/build-native.sh','repos/app/tools/body.cjs','repos/app/dependencies/servo-pet/src','scripts/run-face.cjs','simulation','hardware','infra','tests/vm-parts.py','repos/tools/targets/linux-device/runtime/gc9a01-output','repos/tools/targets/linux-device/runtime/gc9a01-stub','repos/tools/targets/linux-device/runtime/ili9341-stub','repos/tools/targets/linux-device/runtime/i2c-stub','repos/tools/targets/linux-device/runtime/rotary-input','repos/tools/targets/linux-device/runtime/web-bridge','repos/tools/web-simulator/components']
+    items.extend(('repos/tools/targets/linux-device/runtime/gemini-live/broker.cjs',
+                  'repos/tools/composition/hardware_profiles.py',
+                  'repos/tools/composition/product.py',
                   'tools/simulation-hardware.py'))
     def keep(info):
         parts=Path(info.name).parts

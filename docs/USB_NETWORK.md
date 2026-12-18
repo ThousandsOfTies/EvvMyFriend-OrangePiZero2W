@@ -34,7 +34,7 @@ WindowsがMicrosoftのRNDISドライバーとUSBシリアルドライバーを�
 
 ## 基板側の永続設定
 
-- `sources/board-orangepi-zero2w/assets/usb-link.sh` を
+- `repos/board/assets/usb-link.sh` を
   `/usr/local/sbin/gar-usb-link` へ配置。
 - 同repoのunitを `/etc/systemd/system/gar-usb-link.service` へ配置し、有効化。
 - `/etc/modules-load.d/usb-serial.conf` の旧 `g_serial` 自動ロードを停止。

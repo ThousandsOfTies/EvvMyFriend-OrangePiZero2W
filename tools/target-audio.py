@@ -21,8 +21,8 @@ settings = {
     "usbId": "3206:104f",
     "playbackPercent": 30,
     "title": "Orange Pi - audio startup authentication",
-    "recipeSource": str(root / "sources/gar-tools/targets/linux-device/provisioning/audio/configure.py"),
+    "recipeSource": str(root / "repos/tools/targets/linux-device/provisioning/audio/configure.py"),
     "resultFile": str(root / ".gar/network/audio-startup-result.json"),
 }
-recipe = root / "sources/gar-tools/targets/linux-device/provisioning/audio/setup.py"
+recipe = root / "repos/tools/targets/linux-device/provisioning/audio/setup.py"
 raise SystemExit(subprocess.call([sys.executable, str(recipe), json.dumps(settings)]))

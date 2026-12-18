@@ -1,4 +1,4 @@
-# GarMyFriend-OrangePiZero2W scope
+# EvvMyFriend-OrangePiZero2W scope
 
 The user's current WebPanel scope is the GC9A01 face display, PCA9685 and four
 SG90 servos, USB speakerphone using PC audio, and Gemini Live conversation with
@@ -10,7 +10,7 @@ native controller against virtual I2C in the dedicated Linux simulator; the
 panel must never route these commands to a physical board.
 
 The browser's microphone/audio is an I/O substitute. Gemini transport and reusable
-speakerphone UI belong in gar-tools; App instructions, tool schemas and execution
+speakerphone UI belong in evv-tools; App instructions, tool schemas and execution
 belong in gar-my-friend. Product adapters relay tools to the running VM application
 over its optional local control socket. Render only actual SPI pixels and native
 I2C output. The panel uses the same Cloud token broker as the physical device,
@@ -20,7 +20,7 @@ never return the device secret or Gemini API key, persist tokens, or log them.
 Credential issuance is restricted to the localhost panel and its active lease.
 
 Physical USB conversation is separately opt-in via scripts/live.cjs. The common
-application owns the session and invokes the same semantic tools; gar-tools owns
+application owns the session and invokes the same semantic tools; evv-tools owns
 raw ALSA streams and the DOM-independent Gemini protocol. No physical audio is
 started by the WebPanel. GEMINI_API_KEY is supplied at launch, removed from child
 process environments, and never saved/logged. Body tools require explicit --body
@@ -48,16 +48,16 @@ only relay input/tools. VM updates use GAR's `product_hook` with
 `gar-simulator.json`; build, deploy and start are separate operations, and diag
 checks snapshot hashes plus the running panel and App build IDs.
 
-Application behavior belongs in the `gar-my-friend` submodule at
-`sources/gar-my-friend/application/`. Keep Product launch configuration in
+Application behavior belongs in the `evv-app-my-friend` submodule at
+`repos/app/application/`. Keep Product launch configuration in
 `scripts/run-face.cjs`; it must not choose expressions. The face application reads
 GPIO and writes SPI and must operate independently of the WebPanel process.
 `simulation/` and its `panel/` relay physical input and driver-produced pixels;
 they must not choose expressions, animate faces or generate application output.
 
-Pin `sources/gar-my-friend` and `sources/gar-tools` to exact commits.
+Pin `repos/app` and `repos/tools` to exact commits.
 Commit and push shared changes before updating Product pointers.
-Reuse gar-tools through the submodule. Keep reusable hardware models there,
+Reuse evv-tools through the submodule. Keep reusable hardware models there,
 Product wiring and face behavior here. Follow the submodule's Web simulator
 design guidance when changing the part composition.
 
@@ -69,8 +69,8 @@ offsets. Application and virtual driver startup must read I/O values from CSV.
 
 ## Board composition
 
-The current user-selected architecture pins application, gar-tools and a separate board repository.
+The current user-selected architecture pins application, evv-tools and a separate board repository.
 Read `product.json` and `docs/COMPOSITION.md`. Board/OS/resource/toolchain facts belong to
-`sources/board-orangepi-zero2w/`; Product wiring and runtime choices stay here.
-Keep Product hooks thin; generic build/deployment/startup mechanisms belong in gar-tools.
+`repos/board/`; Product wiring and runtime choices stay here.
+Keep Product hooks thin; generic build/deployment/startup mechanisms belong in evv-tools.
 Never commit `.gar/device.json` or SDK/ROM/compiler bytes. Do not operate a board to test an offline refactor.

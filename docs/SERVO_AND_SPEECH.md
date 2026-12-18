@@ -1,6 +1,6 @@
 # 顔・GarServoPet・発話の統合
 
-対象は **GarMyFriend-OrangePiZero2W**。2026-11-02に実機のI2C配線とサーボ動作を確認しました。
+対象は **EvvMyFriend-OrangePiZero2W**。2026-11-02に実機のI2C配線とサーボ動作を確認しました。
 USBシリアル経由で試験用ソフトを手動配置し、接地状態の伏せ・立ち上がりが正常に動いています。
 サーボの自動起動動作は追加していません。2026-11-03にUSB音声機器の録音・再生endpointを確認しました。
 
@@ -8,10 +8,10 @@ USBシリアル経由で試験用ソフトを手動配置し、接地状態の�
 
 ```text
 Product
-  sources/gar-my-friend/                  顔と身体・声の連動
-    dependencies/gar-servo-pet/           再利用する制御アプリ（固定submodule）
-  sources/gar-tools/                      ビルド・I2C照合・配置・起動管理
-  sources/board-orangepi-zero2w/          I2C1の基板資源・overlay
+  repos/app/                  顔と身体・声の連動
+    dependencies/servo-pet/           再利用する制御アプリ（固定submodule）
+  repos/tools/                      ビルド・I2C照合・配置・起動管理
+  repos/board/          I2C1の基板資源・overlay
 ```
 
 Product直下は3リポジトリを保ちます。サーボ制御のCソースはコピーせず、アプリの依存
@@ -90,7 +90,7 @@ aplay -L
 
 ```sh
 GAR_HARDWARE_DIR=hardware/orangepi-zero2w \
-  node sources/gar-my-friend/tools/say.cjs 'こんにちは。ぼくはGarMyFriendです。'
+  node repos/app/tools/say.cjs 'こんにちは。ぼくはGarMyFriendです。'
 ```
 
 USB音声入力型スピーカー、USBオーディオ変換アダプター＋3.5mm入力スピーカー、

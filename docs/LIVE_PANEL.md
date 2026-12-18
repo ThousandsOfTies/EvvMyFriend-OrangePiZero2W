@@ -58,8 +58,8 @@ PCスピーカー ← 同部品のPCM再生 ← 返答の音声 ←────�
 
 | 所有先 | 実装 |
 | --- | --- |
-| gar-tools | `speakerphone.mjs` / `audio-capture-worklet.js` / `audio-pcm.mjs` に部品の姿、マイク・再生・ミュート・音量。`gemini-live.mjs` にDOM非依存の接続・音声・割り込み・Function Calling通信 |
-| gar-my-friend | `friend-control.cjs` に基本指示、表情候補、実行窓口。`conversation.cjs` に実機・VM共通の姿勢確認、現在状態、ツールの検査・実行。`FriendRuntime` / `FaceRuntime` が表情と動作を決定 |
+| evv-tools | `speakerphone.mjs` / `audio-capture-worklet.js` / `audio-pcm.mjs` に部品の姿、マイク・再生・ミュート・音量。`gemini-live.mjs` にDOM非依存の接続・音声・割り込み・Function Calling通信 |
+| evv-app-my-friend | `friend-control.cjs` に基本指示、表情候補、実行窓口。`conversation.cjs` に実機・VM共通の姿勢確認、現在状態、ツールの検査・実行。`FriendRuntime` / `FaceRuntime` が表情と動作を決定 |
 | Product | `simulation/panel/live.js` が音声部品と接続・ローカルadapterを結線。`simulation/live-controller.cjs` が1会話の利用権・期限を管理。`prepare-effects.cjs` が仮想I2CとProduct校正CSVを束ねる |
 
 Geminiへ公開するツールは `change_emotion`、`move_body`、`get_friend_state`、`confirm_body_pose` です。
@@ -116,13 +116,13 @@ VM側は200ms間隔で最新出力を確認し、変化した状態・画素だ�
 
 ```powershell
 npm test
-node --test sources/gar-tools/web-simulator/tests/audio-live.test.mjs
+node --test repos/tools/web-simulator/tests/audio-live.test.mjs
 $env:GAR_PANEL_URL='http://127.0.0.1:8773/'
 npm run test:live
 npm run test:vm
 ```
 
-共通部品は `sources/gar-tools/web-simulator/examples/audio-parts/` で、音量設定の異なる
+共通部品は `repos/tools/web-simulator/examples/audio-parts/` で、音量設定の異なる
 2個を並べ、マイク・ミュート・再生・停止が独立することを確認します。
 
 自動試験では実マイク・クラウドAPIを使わず、ブラウザのfake-mediaと模擬WebSocketで

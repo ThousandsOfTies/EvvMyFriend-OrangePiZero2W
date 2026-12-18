@@ -12,7 +12,7 @@ parser.add_argument("--transport", choices=["ssh"], default="ssh")
 parser.parse_args()
 root = Path(__file__).resolve().parents[1]
 connection = json.loads((root / ".gar/network/connection.json").read_text())
-tools = root / "sources/gar-tools/targets/linux-device/provisioning"
+tools = root / "repos/tools/targets/linux-device/provisioning"
 settings = {
     "sshHost": connection["host"],
     "sshUser": connection["user"],
@@ -37,7 +37,7 @@ settings = {
                 "node",
                 "-e",
                 "process.stdout.write(require(process.argv[1]).toString())",
-                str(root / "sources/gar-my-friend/tools/live-trace.cjs"),
+                str(root / "repos/app/tools/live-trace.cjs"),
             ]
         )
     ).decode(),
@@ -47,7 +47,7 @@ settings = {
     "entrypoint": "/opt/garmyfriend/app/scripts/run-face.cjs",
     "durationMs": 60000,
     "node": "/opt/garmyfriend/node/bin/node",
-    "module": "/opt/garmyfriend/app/sources/gar-my-friend/application/live-session.cjs",
+    "module": "/opt/garmyfriend/app/repos/app/application/live-session.cjs",
 }
 raise SystemExit(
     subprocess.call(

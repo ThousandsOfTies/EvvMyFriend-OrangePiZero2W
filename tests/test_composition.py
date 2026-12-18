@@ -3,7 +3,7 @@ import sys
 import unittest
 
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/'sources/gar-tools/composition'))
+sys.path.insert(0,str(ROOT/'repos/tools/composition'))
 from product import Product
 from package import configure_script, render_service
 
@@ -16,12 +16,12 @@ class ProductComposition(unittest.TestCase):
         self.assertEqual(1,report['validated']['spi_devices'])
         self.assertTrue((product.components['board']/'.git').exists())
         self.assertEqual('scripts/run-face.cjs',report['launch']['entrypoint'])
-        for relative in ['scripts/audio.cjs', 'sources/gar-my-friend/tools/audio.cjs',
-                         'scripts/live.cjs', 'sources/gar-my-friend/tools/live.cjs',
-                         'sources/gar-tools/targets/linux-device/runtime/alsa-audio/duplex.cjs',
-                         'sources/gar-tools/web-simulator/components/gemini-live.mjs',
-                         'sources/gar-tools/web-simulator/components/audio-pcm.mjs',
-                         'sources/gar-tools/targets/linux-device/runtime/alsa-audio/audio.cjs']:
+        for relative in ['scripts/audio.cjs', 'repos/app/tools/audio.cjs',
+                         'scripts/live.cjs', 'repos/app/tools/live.cjs',
+                         'repos/tools/targets/linux-device/runtime/alsa-audio/duplex.cjs',
+                         'repos/tools/web-simulator/components/gemini-live.mjs',
+                         'repos/tools/web-simulator/components/audio-pcm.mjs',
+                         'repos/tools/targets/linux-device/runtime/alsa-audio/audio.cjs']:
             self.assertIn(relative, product.data['payload'])
             self.assertTrue((ROOT/relative).is_file())
         self.assertNotIn('garmyfriend',configure_script(product).lower())

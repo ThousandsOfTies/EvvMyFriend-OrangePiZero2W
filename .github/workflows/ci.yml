@@ -1,4 +1,4 @@
-name: GarMyFriend-OrangePiZero2W
+name: EvvMyFriend-OrangePiZero2W
 on:
   push:
     branches: [main]
@@ -17,14 +17,14 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm test
       - name: Check independent audio and Gemini Live protocol
-        run: node --test sources/gar-tools/web-simulator/tests/audio-live.test.mjs
+        run: node --test repos/tools/web-simulator/tests/audio-live.test.mjs
       - name: Check shared ALSA adapter without physical audio devices
-        run: node --test sources/gar-tools/targets/linux-device/runtime/alsa-audio/audio.test.cjs tests/linux-audio.cjs tests/native-live.cjs
+        run: node --test repos/tools/targets/linux-device/runtime/alsa-audio/audio.test.cjs tests/linux-audio.cjs tests/native-live.cjs
       - name: Check native servo limits and interruption
-        run: make -C sources/gar-my-friend/dependencies/gar-servo-pet check
+        run: make -C repos/app/dependencies/servo-pet check
       - run: npm run test:composition
-      - run: python3 -m unittest discover -s sources/gar-tools/tests -p test_product_composition.py -v
-      - run: python3 -m unittest discover -s sources/board-orangepi-zero2w/tests -v
+      - run: python3 -m unittest discover -s repos/tools/tests -p test_product_composition.py -v
+      - run: python3 -m unittest discover -s repos/board/tests -v
       - name: Build the fixed ARM64 target
         run: |
           sudo apt-get update

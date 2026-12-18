@@ -22,7 +22,7 @@ function createSimulatorServer({root=path.resolve(__dirname,'..'),deviceBridge,b
   const bridge=deviceBridge||new DeviceBridge(),origin=parsePublicOrigin(publicOrigin);
   const body=bodyController||new BodyController({root,environment});
   if(liveCredentials===undefined&&process.env.GAR_LIVE_BROKER_CONFIG){
-    const {loadProfile,requestToken}=require('../sources/gar-tools/targets/linux-device/runtime/gemini-live/broker.cjs');
+    const {loadProfile,requestToken}=require('../repos/tools/targets/linux-device/runtime/gemini-live/broker.cjs');
     liveCredentials=({signal})=>requestToken(loadProfile(process.env.GAR_LIVE_BROKER_CONFIG),{signal});
   }
   const live=new LiveController(body,{credentials:liveCredentials});
@@ -56,7 +56,7 @@ function createSimulatorServer({root=path.resolve(__dirname,'..'),deviceBridge,b
         let directory,relative;
         if(route==='/'){directory='simulation/panel';relative='index.html';}
         else if(route.startsWith('/simulator/')){directory='simulation/panel';relative=route.slice(11);}
-        else if(route.startsWith('/gar-components/')&&parts.has(route.slice(16))){directory='sources/gar-tools/web-simulator/components';relative=route.slice(16);}
+        else if(route.startsWith('/gar-components/')&&parts.has(route.slice(16))){directory='repos/tools/web-simulator/components';relative=route.slice(16);}
         else throw new RequestError('Not found',404);
         let allowed,file;try{allowed=fs.realpathSync(path.join(root,directory));file=fs.realpathSync(path.resolve(allowed,relative));}catch{throw new RequestError('Not found',404);}
         if(!inside(root,allowed)||!inside(allowed,file)||!fs.statSync(file).isFile())throw new RequestError('Path outside public files',403);

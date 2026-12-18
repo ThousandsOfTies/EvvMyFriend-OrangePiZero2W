@@ -131,10 +131,10 @@ FirestoreのトランザクションでCloud Runの複数インスタンス間�
 | 所有元 | 配置・担当 |
 | --- | --- |
 | home-teacher-api | `src/liveTokens.ts`：機器認証、トークン発行、Firestore制限。既存の公開機構・秘密設定を再利用 |
-| gar-tools | `targets/linux-device/runtime/gemini-live/broker.cjs`：機器プロフィール読込・HTTPS取得 |
-| gar-tools | `web-simulator/components/gemini-live.mjs`：APIキーと短期トークンに対応した共有Live通信 |
-| gar-my-friend | `application/managed-live.cjs`：更新・再接続、`live-runtime.cjs`：音声と会話の接続 |
-| gar-my-friend | `face.cjs`：任意のKY-040入力、表情と口パク。GPIO CSVにencoderがなければ読取を起動しない |
+| evv-tools | `targets/linux-device/runtime/gemini-live/broker.cjs`：機器プロフィール読込・HTTPS取得 |
+| evv-tools | `web-simulator/components/gemini-live.mjs`：APIキーと短期トークンに対応した共有Live通信 |
+| evv-app-my-friend | `application/managed-live.cjs`：更新・再接続、`live-runtime.cjs`：音声と会話の接続 |
+| evv-app-my-friend | `face.cjs`：任意のKY-040入力、表情と口パク。GPIO CSVにencoderがなければ読取を起動しない |
 | Product | 実機設定、追加ソフトミュートの解除、固定するsubmodule、配布と導入 |
 
 WebPanelの認証・入力部品はこの変更では追加していません。

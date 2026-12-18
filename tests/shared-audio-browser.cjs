@@ -7,7 +7,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 (async()=>{
   const reserve=net.createServer();await new Promise(resolve=>reserve.listen(0,'127.0.0.1',resolve));const port=reserve.address().port;await new Promise(resolve=>reserve.close(resolve));
-  const root=path.resolve(__dirname,'../sources/gar-tools/web-simulator');
+  const root=path.resolve(__dirname,'../repos/tools/web-simulator');
   const server=spawn(process.platform==='win32'?'python':'python3',[path.join(root,'serve.py'),'--panel',path.join(root,'examples/audio-parts'),'--port',String(port)],{stdio:['ignore','pipe','pipe'],windowsHide:true});
   let browser;
   try{

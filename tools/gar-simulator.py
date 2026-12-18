@@ -33,9 +33,9 @@ tar -xzf source.tar.gz -C source
 cd source
 python3 tools/simulation-hardware.py
 mkdir -p build
-make -B -C sources/gar-tools/targets/linux-device/runtime/gc9a01-stub CC=gcc BIN="$PWD/build/cuse_spi_gc9a01"
-make -B -C sources/gar-tools/targets/linux-device/runtime/i2c-stub CC=gcc BIN="$PWD/build/cuse_i2c"
-GAR_BUILD_SERVO=1 GAR_TOOLS_ROOT="$PWD/sources/gar-tools" GAR_BUILD_DIR="$PWD/build" CC=gcc CXX=g++ sh sources/gar-my-friend/tools/build-native.sh
+make -B -C repos/tools/targets/linux-device/runtime/gc9a01-stub CC=gcc BIN="$PWD/build/cuse_spi_gc9a01"
+make -B -C repos/tools/targets/linux-device/runtime/i2c-stub CC=gcc BIN="$PWD/build/cuse_i2c"
+GAR_BUILD_SERVO=1 GAR_TOOLS_ROOT="$PWD/repos/tools" GAR_BUILD_DIR="$PWD/build" CC=gcc CXX=g++ sh repos/app/tools/build-native.sh
 python3 - <<'PY'
 import hashlib, json
 from pathlib import Path

@@ -14,7 +14,7 @@ test('Linux Product audio entry executes bounded jobs, speech and cancellation',
   await fs.mkdir(bin); await fs.mkdir(hardware);
   const log = path.join(directory,'calls.jsonl'), started = path.join(directory,'started');
   const env = {...process.env, PATH:bin+path.delimiter+process.env.PATH,
-    GAR_HARDWARE_DIR:hardware, GAR_TOOLS_ROOT:path.join(root,'sources/gar-tools'), AUDIO_TEST_LOG:log, AUDIO_TEST_STARTED:started};
+    GAR_HARDWARE_DIR:hardware, GAR_TOOLS_ROOT:path.join(root,'repos/tools'), AUDIO_TEST_LOG:log, AUDIO_TEST_STARTED:started};
   const fixture = `#!/usr/bin/env node
 const fs=require('node:fs'),path=require('node:path');
 const name=path.basename(process.argv[1]),args=process.argv.slice(2);
