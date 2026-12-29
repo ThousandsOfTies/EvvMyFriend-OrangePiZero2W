@@ -2,6 +2,8 @@
 
 ## Embedded Workbench
 
+[EvvKoyori-M5StickS3](../EvvKoyori-M5StickS3/README.md) 準拠の統一構成（`id: myfriend-orangepi-zero2w`、`build.py`・`simulate.py`・`simulation/server.py`・`start`/`status`/`logs`/`stop` フック）へ移行済みです。詳細は [BUILD.md](BUILD.md) を参照してください。
+
 `product.json` pins the existing application, board and shared tools through
 Git submodules. The Product keeps the board profile and wiring used by the
 original deployment and simulation tools.
@@ -12,6 +14,7 @@ From the Product root, use:
 ```sh
 git submodule update --init --recursive
 evv product validate
+evv sim list
 evv product build
 ```
 
@@ -21,10 +24,11 @@ These build commands produce local artifacts. See the original Product instructi
 
 ### Linux / WSL 上のローカル WebPanel
 
-`evv product build --for simulation` で仮想周辺機器をビルドします。
-専用 Linux ゲストの root 環境で `evv product sim start` を実行し、
-[localhost:8793](http://127.0.0.1:8793/) を開きます。`evv product sim test` で
-ARM64 配布バイナリの SPI 描画と仮想サーボ出力を確認し、`evv product sim stop` で終了します。
+`evv sim build` で仮想周辺機器をビルドします。
+専用 Linux ゲストの root 環境で `evv sim start` を実行し、
+[localhost:8793](http://127.0.0.1:8793/) を開きます。`evv sim test` で
+ARM64 配布バイナリの SPI 描画と仮想サーボ出力を確認し、`evv sim stop` で終了します。
+管理モードの状態とログは、起動時と同じユーザーで `evv sim status` と `evv sim logs` を実行して確認します。
 シミュレーションには、先に作ったターゲットパッケージ内の ELF を使います。
 
 ## EvvMyFriend-OrangePiZero2W

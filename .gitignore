@@ -1,6 +1,7 @@
 node_modules/
 .simulator/
 .gar/
+.evv/
 simulation/panel/gar-components/
 test-results/
 artifacts/

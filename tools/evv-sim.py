@@ -50,7 +50,7 @@ def verify():
         raise ValueError("Run evv product build to create the ARM64 target package first")
     hashes = receipt()
     if hashes != json.loads((OUTPUT / "target-sha256.json").read_text(encoding="utf-8")):
-        raise ValueError("Target binaries have changed. Run evv product build --for simulation again.")
+        raise ValueError("Target binaries have changed. Run evv sim build again.")
     return hashes
 
 

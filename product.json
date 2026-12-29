@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "id": "garmyfriend-orangepi-zero2w",
+  "id": "myfriend-orangepi-zero2w",
   "components": {
     "application": "repos/app",
     "tools": "repos/tools",
@@ -69,12 +69,43 @@
     "hardware/connections.csv"
   ],
   "evv": {
-    "target_build": "scripts/product-target-build.sh",
-    "simulation_build": ["tools/evv-sim.py", "build"],
+    "validator": "build.py",
+    "target_build": "build.py",
+    "simulation_build": [
+      "build.py",
+      "simulation"
+    ],
     "simulator": {
-      "run": ["tools/evv-sim.py", "run"],
+      "run": [
+        "simulate.py",
+        "run"
+      ],
       "health_url": "http://127.0.0.1:8793/health",
-      "test": ["tools/evv-sim.py", "test"]
-    }
+      "test": [
+        "simulate.py",
+        "test"
+      ],
+      "start": [
+        "simulate.py",
+        "start"
+      ],
+      "status": [
+        "simulate.py",
+        "status"
+      ],
+      "logs": [
+        "simulate.py",
+        "logs"
+      ],
+      "stop": [
+        "simulate.py",
+        "stop"
+      ]
+    },
+    "build_profiles": {
+      "target": "linux-arm64",
+      "simulation": "linux-arm64"
+    },
+    "build_runtime": "wslc"
   }
 }
