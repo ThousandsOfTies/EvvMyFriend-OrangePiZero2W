@@ -25,8 +25,12 @@ OPENER = build_opener(ProxyHandler({}))
 def is_healthy():
     try:
         with OPENER.open(HEALTH_URL, timeout=2) as response:
-            return response.status == 200
-    except OSError:
+            if response.status != 200:
+                return False
+            if "application/json" in response.headers.get("Content-Type", ""):
+                return json.loads(response.read(65536)).get("ok", True) is True
+            return True
+    except (OSError, ValueError):
         return False
 
 

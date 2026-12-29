@@ -75,6 +75,11 @@
       "build.py",
       "simulation"
     ],
+    "simulators": {
+      "openvmm": {
+        "profile": "myfriend-orangepi-zero2w"
+      }
+    },
     "simulator": {
       "run": [
         "simulate.py",
